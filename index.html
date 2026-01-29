@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио проектов Луневой Инны</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Calibri', sans-serif; font-size: 10pt; line-height: 1.6; color: #000; background: #fff; padding: 40px 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; }
+        .header { text-align: center; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 2px solid #7493c6; }
+        .main-title { font-family: 'Arial', sans-serif; font-size: 18pt; font-weight: bold; margin-bottom: 10px; }
+        .subtitle { font-family: 'Arial', sans-serif; font-size: 10pt; color: #666; font-style: italic; }
+        .portfolio-filters { display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; justify-content: center; }
+        .filter-btn { padding: 8px 20px; background: #fff; border: 1px solid #7493c6; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; font-family: 'Arial', sans-serif; font-size: 10pt; }
+        .filter-btn.active, .filter-btn:hover { background: #7493c6; color: #fff; }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px; margin-top: 20px; }
+        .portfolio-item { background: #fff; border: 1px solid #ccc; border-radius: 4px; padding: 20px; transition: all 0.3s ease; }
+        .portfolio-item:hover { box-shadow: 0 4px 12px rgba(116, 147, 198, 0.2); border-color: #7493c6; }
+        .portfolio-title { font-family: 'Arial', sans-serif; font-size: 11pt; font-weight: bold; margin-bottom: 12px; line-height: 1.3; }
+        .portfolio-meta { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 15px; font-family: 'Arial', sans-serif; font-size: 10pt; color: #666; }
+        .meta-item { display: flex; align-items: center; gap: 6px; }
+        .portfolio-description { margin-bottom: 15px; font-family: 'Calibri', sans-serif; font-size: 10pt; line-height: 1.5; }
+        .results-title { font-family: 'Arial', sans-serif; font-size: 10pt; font-weight: bold; margin-bottom: 8px; }
+        .results-list { list-style: none; padding: 0; }
+        .results-list li { margin-bottom: 5px; font-family: 'Calibri', sans-serif; font-size: 10pt; padding-left: 18px; position: relative; }
+        .results-list li::before { content: '▸'; position: absolute; left: 0; color: #7493c6; font-weight: bold; }
+        .hidden { display: none; }
+        @media (max-width: 768px) { .portfolio-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="main-title">Портфолио проектов Луневой Инны</h1>
+            <p class="subtitle">Проекты из корпоративного обучения/EdTech. Клиенты анонимизированы по условиям NDA.</p>
+        </header>
+        <div class="portfolio-filters">
+            <button class="filter-btn active" data-filter="all">Все проекты</button>
+            <button class="filter-btn" data-filter="large">Крупные (5M+)</button>
+            <button class="filter-btn" data-filter="medium">Средние (1-5M)</button>
+            <button class="filter-btn" data-filter="small">Малые (&lt;1M)</button>
+        </div>
+        <div class="portfolio-grid" id="portfolioGrid">
+            <div class="portfolio-item" data-category="large">
+                <div class="portfolio-title">Программа «Женщина-Лидер 2024» (региональный поток)</div>
+                <div class="portfolio-meta">
+                    <div class="meta-item"><span>⏱</span><span>9–12 месяцев</span></div>
+                    <div class="meta-item"><span>₽</span><span>30 661 440 ₽</span></div>
+                    <div class="meta-item"><span>👥</span><span>13 человек</span></div>
+                </div>
+                <div class="portfolio-description">Национальная образовательная программа для женщин-лидеров, направленная на развитие управленческого потенциала.</div>
+                <div class="results-title">Ключевые результаты:</div>
+                <ul class="results-list">
+                    <li>Охват — более 150 участниц из 20 регионов</li>
+                    <li>NPS программы — 78</li>
+                    <li>92% выпускниц реализовали собственные социальные проекты</li>
+                </ul>
+            </div>
+            <div class="portfolio-item" data-category="large">
+                <div class="portfolio-title">Акселератор для руководителей из производственной сферы</div>
+                <div class="portfolio-meta">
+                    <div class="meta-item"><span>⏱</span><span>6–8 месяцев</span></div>
+                    <div class="meta-item"><span>₽</span><span>6 500 000 ₽</span></div>
+                    <div class="meta-item"><span>👥</span><span>11 человек</span></div>
+                </div>
+                <div class="portfolio-description">Комплексная программа для топ-менеджеров и собственников предприятий.</div>
+                <div class="results-title">Ключевые результаты:</div>
+                <ul class="results-list">
+                    <li>100+ участников из 15 отраслей</li>
+                    <li>NPS программы — 80</li>
+                    <li>85% участников отметили рост компетенций</li>
+                </ul>
+            </div>
+            <div class="portfolio-item" data-category="large">
+                <div class="portfolio-title">Конкурс «Молодой Лидер» (обучающая часть)</div>
+                <div class="portfolio-meta">
+                    <div class="meta-item"><span>⏱</span><span>4–6 месяцев</span></div>
+                    <div class="meta-item"><span>₽</span><span>5 149 999 ₽</span></div>
+                    <div class="meta-item"><span>👥</span><span>10 человек</span></div>
+                </div>
+                <div class="portfolio-description">Образовательный трек для молодых специалистов.</div>
+                <div class="results-title">Ключевые результаты:</div>
+                <ul class="results-list">
+                    <li>150+ участников из всех подразделений</li>
+                    <li>35% выпускников получили новые назначения</li>
+                    <li>NPS программы — 76</li>
+                </ul>
+            </div>
+            <div class="portfolio-item" data-category="large">
+                <div class="portfolio-title">Программа «Женщина-Лидер 2024» (международный поток)</div>
+                <div class="portfolio-meta">
+                    <div class="meta-item"><span>⏱</span><span>4–6 месяцев</span></div>
+                    <div class="meta-item"><span>₽</span><span>15 406 698 ₽</span></div>
+                    <div class="meta-item"><span>👥</span><span>10 человек</span></div>
+                </div>
+                <div class="portfolio-description">Международная образовательная программа для женщин-лидеров из стран СНГ и Европы.</div>
+                <div class="results-title">Ключевые результаты:</div>
+                <ul class="results-list">
+                    <li>Охват — 100+ участниц из 8 стран</li>
+                    <li>Создано 25 международных коллабораций</li>
+                    <li>NPS программы — 82</li>
+                </ul>
+            </div>
+            <div class="portfolio-item" data-category="medium">
+                <div class="portfolio-title">Трек «Мастерские мышления»</div>
+                <div class="portfolio-meta">
+                    <div class="meta-item"><span>⏱</span><span>4–6 месяцев</span></div>
+                    <div class="meta-item"><span>₽</span><span>3 780 000 ₽</span></div>
+                    <div class="meta-item"><span>👥</span><span>10 человек</span></div>
+                </div>
+                <div class="portfolio-description">Системная программа по развитию стратегического мышления.</div>
+                <div class="results-title">Ключевые результаты:</div>
+                <ul class="results-list">
+                    <li>85% участников отметили рост навыков</li>
+                    <li>NPS программы — 79</li>
+                </ul>
+            </div>
+            <div class="portfolio-item" data-category="medium">
+                <div class="portfolio-title">Программа «Драйверы развития»</div>
+                <div class="portfolio-meta">
+                    <div class="meta-item"><span>⏱</span><span>4–6 месяцев</span></div>
+                    <div class="meta-item"><span>₽</span><span>3 895 550 ₽</span></div>
+                    <div class="meta-item"><span>👥</span><span>10 человек</span></div>
+                </div>
+                <div class="portfolio-description">Программа развития корпоративных амбассадоров.</div>
+                <div class="results-title">Ключевые результаты:</div>
+                <ul class="results-list">
+                    <li>60 амбассадоров запустили 30+ проектов</li>
+                    <li>NPS программы — 78</li>
+                </ul>
+            </div>
+            <div class="portfolio-item" data-category="medium">
+                <div class="portfolio-title">Международный форум по развитию лидерства</div>
+                <div class="portfolio-meta">
+                    <div class="meta-item"><span>⏱</span><span>4–6 месяцев</span></div>
+                    <div class="meta-item"><span>₽</span><span>3 200 000 ₽</span></div>
+                    <div class="meta-item"><span>👥</span><span>10 человек</span></div>
+                </div>
+                <div class="portfolio-description">Международный форум с участием спикеров из 7 стран.</div>
+                <div class="results-title">Ключевые результаты:</div>
+                <ul class="results-list">
+                    <li>500+ участников из 15 стран</li>
+                    <li>NPS программы — 85</li>
+                </ul>
+            </div>
+            <div class="portfolio-item" data-category="medium">
+                <div class="portfolio-title">Акселератор для руководителей среднего звена</div>
+                <div class="portfolio-meta">
+                    <div class="meta-item"><span>⏱</span><span>6–8 месяцев</span></div>
+                    <div class="meta-item"><span>₽</span><span>2 400 000 ₽</span></div>
+                    <div class="meta-item"><span>👥</span><span>9 человек</span></div>
+                </div>
+                <div class="portfolio-description">Образовательный акселератор для менеджеров среднего звена.</div>
+                <div class="results-title">Ключевые результаты:</div>
+                <ul class="results-list">
+                    <li>50% участников запустили проекты</li>
+                    <li>NPS программы — 80</li>
+                </ul>
+            </div>
+            <div class="portfolio-item" data-category="medium">
+                <div class="portfolio-title">Программа «Управление в IT»</div>
+                <div class="portfolio-meta">
+                    <div class="meta-item"><span>⏱</span><span>3–4 месяца</span></div>
+                    <div class="meta-item"><span>₽</span><span>1 770 000 ₽</span></div>
+                    <div class="meta-item"><span>👥</span><span>8 человек</span></div>
+                </div>
+                <div class="portfolio-description">Программа для руководителей по управлению IT-проектами.</div>
+                <div class="results-title">Ключевые результаты:</div>
+                <ul class="results-list">
+                    <li>NPS программы — 80</li>
+                    <li>70% наладили взаимодействие с IT-командами</li>
+                </ul>
+            </div>
+            <div class="portfolio-item" data-category="small">
+                <div class="portfolio-title">Стратегическая сессия</div>
+                <div class="portfolio-meta">
+                    <div class="meta-item"><span>⏱</span><span>4–6 недель</span></div>
+                    <div class="meta-item"><span>₽</span><span>590 410 ₽</span></div>
+                    <div class="meta-item"><span>👥</span><span>5 человек</span></div>
+                </div>
+                <div class="portfolio-description">Очная стратегическая сессия для топ-менеджмента.</div>
+                <div class="results-title">Ключевые результаты:</div>
+                <ul class="results-list">
+                    <li>NPS программы — 78</li>
+                    <li>Разработана стратегическая карта</li>
+                </ul>
+            </div>
+            <div class="portfolio-item" data-category="small">
+                <div class="portfolio-title">Организационная трансформация</div>
+                <div class="portfolio-meta">
+                    <div class="meta-item"><span>⏱</span><span>4–6 недель</span></div>
+                    <div class="meta-item"><span>₽</span><span>500 000 ₽</span></div>
+                    <div class="meta-item"><span>👥</span><span>5 человек</span></div>
+                </div>
+                <div class="portfolio-description">Разработка целевой организационной модели.</div>
+                <div class="results-title">Ключевые результаты:</div>
+                <ul class="results-list">
+                    <li>NPS программы — 78</li>
+                    <li>Сокращение издержек на 8%</li>
+                </ul>
+            </div>
+            <div class="portfolio-item" data-category="small">
+                <div class="portfolio-title">Внедрение CRM: разработка методологии</div>
+                <div class="portfolio-meta">
+                    <div class="meta-item"><span>⏱</span><span>4–6 недель</span></div>
+                    <div class="meta-item"><span>₽</span><span>260 000 ₽</span></div>
+                    <div class="meta-item"><span>👥</span><span>5 человек</span></div>
+                </div>
+                <div class="portfolio-description">Разработка методологии внедрения CRM-системы.</div>
+                <div class="results-title">Ключевые результаты:</div>
+                <ul class="results-list">
+                    <li>NPS программы — 76</li>
+                    <li>Сокращение времени обработки на 15%</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                const filterValue = button.getAttribute('data-filter');
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all') {
+                        item.classList.remove('hidden');
+                    } else {
+                        const categories = item.getAttribute('data-category').split(' ');
+                        if (categories.includes(filterValue)) {
+                            item.classList.remove('hidden');
+                        } else {
+                            item.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
